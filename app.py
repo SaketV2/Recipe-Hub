@@ -12,7 +12,6 @@ def get_db_connection():
 
 def init_db():
     conn = get_db_connection()
-    # Schema includes category and description columns
     conn.execute('''
         CREATE TABLE IF NOT EXISTS recipes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,7 +23,6 @@ def init_db():
         )
     ''')
     
-    # Pre-populate with diverse recipes to showcase data retrieval
     cursor = conn.execute('SELECT COUNT(*) FROM recipes')
     if cursor.fetchone()[0] == 0:
         pre_recipes = [
@@ -51,7 +49,6 @@ def init_db():
 
 @app.route('/')
 def index():
-    # Demonstrates dynamic data retrieval from SQL
     conn = get_db_connection()
     recipes = conn.execute('SELECT * FROM recipes ORDER BY id DESC').fetchall()
     conn.close()
@@ -59,7 +56,6 @@ def index():
 
 @app.route('/recipe/<int:id>')
 def recipe_detail(id):
-    # Dynamic routing for specific content delivery
     conn = get_db_connection()
     recipe = conn.execute('SELECT * FROM recipes WHERE id = ?', (id,)).fetchone()
     conn.close()
@@ -68,7 +64,6 @@ def recipe_detail(id):
 @app.route('/submit', methods=('GET', 'POST'))
 def submit():
     if request.method == 'POST':
-        # Error Catching: .get() ensures the app doesn't crash if a field is missing
         title = request.form.get('title')
         category = request.form.get('category')
         description = request.form.get('description')
