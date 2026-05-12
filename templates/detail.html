@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ recipe['title'] }} | RecipeHub</title>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1>🍳 RecipeHub</h1>
+            <a href="{{ url_for('index') }}" class="btn-secondary">← Back to Home</a>
+        </div>
+    </header>
+
+    <div class="detail-container">
+        <article class="recipe-detail-card">
+            <span class="badge">{{ recipe['category'] }}</span>
+            <h1>{{ recipe['title'] }}</h1>
+            <p class="detail-description">{{ recipe['description'] }}</p>
+            <hr>
+            <h3>Ingredients</h3>
+            <p class="content-text">{{ recipe['ingredients'] }}</p>
+            <h3>Instructions</h3>
+            <p class="content-text">{{ recipe['instructions'] }}</p>
+        </article>
+    </div>
+</body>
+</html>

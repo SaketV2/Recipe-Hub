@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>RecipeHub | Discover Recipes</title>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1>🍳 RecipeHub</h1>
+            <a href="{{ url_for('submit') }}" class="btn-primary">+ Add Recipe</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by name or ingredient..." onkeyup="filterRecipes()">
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid">
+            {% for recipe in recipes %}
+            <a href="{{ url_for('recipe_detail', id=recipe['id']) }}" class="recipe-card-link">
+                <div class="recipe-card">
+                    <div class="card-header">
+                        <span class="badge">{{ recipe['category'] }}</span>
+                        <h2>{{ recipe['title'] }}</h2>
+                    </div>
+                    <p class="description">{{ recipe['description'] }}</p>
+                    <span class="view-more">View Full Recipe →</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script>
+        function filterRecipes() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('recipe-card-link');
+            for (let i = 0; i < cards.length; i++) {
+                if (cards[i].innerText.toLowerCase().includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

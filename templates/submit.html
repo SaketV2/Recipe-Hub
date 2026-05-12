@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Submit Recipe | RecipeHub</title>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1>🍳 RecipeHub</h1>
+            <a href="{{ url_for('index') }}" class="btn-secondary">← Back to Home</a>
+        </div>
+    </header>
+
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h2>Add Your Own Recipe</h2>
+            <form method="post">
+                <div class="input-group">
+                    <label>Recipe Title</label>
+                    <input type="text" name="title" placeholder="e.g., Homemade Pizza" required>
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Dessert">Dessert</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Short Description</label>
+                    <textarea name="description" rows="2" placeholder="Brief summary for the homepage..." required></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Ingredients</label>
+                    <textarea name="ingredients" rows="3" placeholder="List your ingredients..." required></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Instructions</label>
+                    <textarea name="instructions" rows="4" placeholder="Step-by-step instructions..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Publish Recipe</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
